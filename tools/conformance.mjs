@@ -17,7 +17,7 @@ import { snapshot, serialize } from './snapshot-archive.mjs';
 import * as cases from './conformance-cases.mjs';
 
 const NOTATION = 2;
-const EDITION = '2026.11';
+const EDITION = '2026.11.1';
 const dir = new URL('../conformance/', import.meta.url);
 const problems = [];
 const problem = (where, what) => problems.push(`${where}\n     ${what}`);
