@@ -44,14 +44,15 @@ either: `parse(text)` or `parse(text, { startRule: 'CanonicalGame' })`.
 - `npm test` checks the grammar against all 150 games, the docs' examples and a list of strings
   that must be rejected. It also checks that the grammar and `kubb.js` read every turn the same
   way. 149 games are valid; the Nordic Fest 2012 final, game 3, turn 6 has a real `F-` slip.
-  Then it runs the conformance suite.
+  Then it runs the conformance suite, and `tools/test-hostile.mjs`, which feeds every reader
+  long crafted lines and fails if any takes more than two seconds on one.
 - `site/spec/` is the Grammar page: what a grammar is, a live checker, the railroad diagrams,
   and the decisions the grammar settles.
 
 ## Notation 2
 
 - `docs/notation-2.md` is the notation's description: the two forms, the headers, the pitch
-  frame, and position lines. Its edition is 2026.11.
+  frame, and position lines. Its edition is 2026.11.1.
 - `conformance/` is the conformance suite, data that a parser in any language can be run
   against: texts that must read a given way, texts that must be refused, lenient texts with
   their canonical form, what a reader concludes, and `archive.json`, what the notation 1

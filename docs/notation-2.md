@@ -1,6 +1,6 @@
 # Planet Kubb Notation 2
 
-Edition 2026.11.
+Edition 2026.11.1.
 
 Planet Kubb Notation records a game of kubb as plain text: every kubb thrown in and every baton,
 one line a turn, short enough to write at the side of the pitch. Notation 2 keeps all of that and
@@ -27,7 +27,11 @@ it was designed and why.
   wording, add conformance cases, or add optional lines. A canonical file valid under one
   edition is valid, with the same meaning, under every later one. The edition is not written in
   game files.
-- The tag a client pins is `v2-` and the edition: `v2-2026.11`.
+- An edition is named for the month it is tagged. A second edition in the same month adds a
+  number: `2026.11.1`. 2026.11.1 changes no file's reading: it makes `kubb.js` read headers,
+  player lists and glued player tokens in time in proportion to their length.
+- The tag a client pins is `v2-` and the edition: `v2-2026.11`, `v2-2026.11.1`. A tag is never
+  moved.
 
 ## Two forms
 
@@ -64,6 +68,15 @@ A file is headers and then turns.
 @a 4,1s
 @b 3x4,0
 ```
+
+### Size
+
+The notation sets no length for a file or a line. The largest archived game is under 2 KB and its
+longest line is 319 characters; a game with points on every position line is a few times that.
+A reader must take time in proportion to what it reads, so that a crafted file cannot freeze
+the program that opens it (`tools/test-hostile.mjs` holds this repository's readers to it). A
+program that opens files it did not write may refuse one far beyond any game, and should say
+why. Refusing a file over 1 MB or a line over 64 KB refuses no real game.
 
 ### Headers
 

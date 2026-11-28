@@ -5,7 +5,7 @@ scoresheet, stats). `README.md` covers the layout, the file format and how to re
 This file holds what the README doesn't: where everything came from, the decisions already
 made, and what is still open. Read both before non-trivial changes.
 
-## Status (2026-11-22)
+## Status (2026-11-28)
 
 - Built 2026-10-02 to 10-04. Since 2026-11-21 it is the public repo `Planet-Kubb/pk-kubb-score`,
   which was `Planet-Kubb/scoring` (the 2014 scoresheet repo; its history and issues come with
@@ -36,7 +36,18 @@ made, and what is still open. Read both before non-trivial changes.
   `site/assets/canonical.js`, position lines and rule headers in `kubb.js`, `conformance/`, and
   the description in `docs/notation-2.md` (edition 2026.11). Released as the tag `v2-2026.11`
   (Jamie's go-ahead, 2026-11-21), which is what the Kubb Engine pins for stage three. A tag is
-  never moved: a later edition gets its own tag, named for the month it is tagged.
+  never moved: a later edition gets its own tag, named for the month it is tagged, and a second
+  edition in the same month adds a number (`v2-2026.11.1`), as the design record set out.
+- Edition 2026.11.1 (2026-11-28) is a reader fix found by a security review: three expressions
+  in `kubb.js` (the header line, `Name (id)` in a player list, and the repair that splits a
+  player from an action with no colon) backtracked quadratically on a long line, so a crafted
+  120 KB header froze the reader for over half a minute. They are now read by hand in linear
+  time; differential fuzzing against the old expressions found no other difference, and every
+  archived game reads as before. The one deliberate change: the colon repair tries actions of
+  at most 32 characters, so a longer glued token now warns that it could not be read. `tools/test-hostile.mjs` (in `npm test`) holds the grammar,
+  `canonical.js` and `kubb.js` to two seconds on 200 KB crafted lines, and `docs/notation-2.md`
+  gained a Size section. The maintainer tags a release once its pull request has merged with
+  `validate` green; no rule here reserves that.
 
 ## Rules for this repo
 
